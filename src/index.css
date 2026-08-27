@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: theme("colors.paper");
+  color: theme("colors.ink");
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8d8ce;
+  border-radius: 8px;
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-line rounded-card;
+  }
+  .softshadow {
+    @apply shadow-soft;
+  }
+  .btn-primary {
+    @apply bg-green-700 text-white transition-all duration-150 hover:bg-green-900 hover:-translate-y-px;
+  }
+  .btn-ghost {
+    @apply bg-white border border-line transition-all duration-150 hover:border-green-600 hover:text-green-700;
+  }
+  .chip {
+    @apply rounded-full text-xs font-semibold px-2.5 py-1 inline-flex items-center gap-1;
+  }
+  .tab-active {
+    @apply bg-green-100 text-green-700 font-semibold;
+  }
+  .fade-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .fade-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eeeee7 25%, #f5f5f0 37%, #eeeee7 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@keyframes bounce-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.ring-progress {
+  transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   MOBILE POLISH — scoped strictly to < 768px (below Tailwind's md)
+   Additive only: refines spacing, touch targets, motion, shadows,
+   and horizontal-scroll edge behavior. Does NOT alter desktop
+   styles, layout, or navigation structure in any way.
+   ============================================================ */
+@media (max-width: 767px) {
+  /* Smoother native-feeling scroll */
+  html, body {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overflow-x: hidden; /* guards against any accidental page-level horizontal scroll */
+  }
+
+  /* Consistent card radius + softer, more premium shadow */
+  .card {
+    border-radius: 22px !important;
+    box-shadow:
+      0 1px 2px rgba(20, 26, 18, 0.04),
+      0 12px 28px -18px rgba(20, 26, 18, 0.16) !important;
+  }
+
+  /* Minimum 44px touch targets on primary/ghost/anchor buttons */
+  button,
+  a[role="button"],
+  .btn-primary,
+  .btn-ghost {
+    min-height: 44px;
+  }
+
+  /* Smaller icon-only circular buttons get an invisible expanded
+     tap area without changing their visual size */
+  button.rounded-full {
+    position: relative;
+  }
+  button.rounded-full::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+
+  /* Consistent section rhythm — 8pt system (was default 24px via space-y-6) */
+  .space-y-6 > * + * {
+    margin-top: 32px !important; /* 4 × 8pt */
+  }
+  .space-y-5 > * + * {
+    margin-top: 24px !important; /* 3 × 8pt */
+  }
+
+  /* Natural, snappy motion — clamp any longer transitions site-wide */
+  * {
+    transition-duration: 200ms !important;
+  }
+  *[style*="transition"] {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+
+  /* Prevent awkward text clipping/rag in headings on small widths */
+  h1, h2, h3, .font-display {
+    text-wrap: balance;
+  }
+
+  /* Chips/pills — consistent padding + tap comfort */
+  .chip {
+    padding: 6px 12px !important;
+    min-height: 28px;
+  }
+
+  /* Horizontal carousels (category chips, product rails, store
+     selectors, etc.) — guarantee snap behavior AND guarantee the
+     first/last item never sits flush against the screen edge or
+     gets visually clipped mid-scroll, even when the parent wrapper
+     itself supplies the padding via px-4/px-5. scroll-padding keeps
+     snap stops clear of the edges; the pseudo-elements add a hard
+     safety margin so nothing is ever cut off if a wrapper's padding
+     is missing or inconsistent between screens. */
+  .fade-scroll {
+    scroll-snap-type: x proximity;
+    scroll-padding-left: 16px;
+    scroll-padding-right: 16px;
+    padding-bottom: 4px;
+  }
+  .fade-scroll > * {
+    scroll-snap-align: start;
+  }
+  .fade-scroll::before,
+  .fade-scroll::after {
+    content: "";
+    flex: 0 0 1px;
+  }
+
+  /* Images inside cards inherit card rounding — no harsh mismatched edges */
+  .card img {
+    border-radius: inherit;
+  }
+
+  /* Guaranteed 44px hit area for icon-only buttons in shared
+     (non-mobile-dedicated) components, without touching their
+     visual size or affecting desktop. */
+  .mobile-tap-44 {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Slightly roomier input padding on mobile chat/forms */
+  .mobile-input-pad {
+    padding: 10px 14px !important;
+  }
+
+  /* Any element deliberately pinned above the bottom nav (floating
+     cart bars, floating chat buttons, sticky CTAs) should always
+     clear the nav + home-indicator safe area by a consistent 8pt
+     gap, so stacked floating UI never visually competes or overlaps
+     regardless of which screen adds it. */
+  .mobile-floating-safe {
+    bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+  }
+}
